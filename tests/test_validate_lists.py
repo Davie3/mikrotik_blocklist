@@ -29,37 +29,51 @@ class TestValidate(unittest.TestCase):
         with open(os.path.join(self.d, name), "w") as f:
             f.write(text)
 
-    def run_validate(self, previous=lambda name: None):
-        return v.validate(self.d, previous=previous, lists=LISTS)
+    def run_validate(self, previous=lambda name: None, restore=lambda d, files: False):
+        self.restored = []
+
+        def record(d, files):
+            self.restored.append(files)
+            return restore(d, files)
+
+        return v.validate(self.d, previous=previous, lists=LISTS, restore=record)
 
     def test_valid(self):
-        errors, rows = self.run_validate(previous=lambda name: 3)
-        self.assertEqual(errors, [])
+        errors, held, rows = self.run_validate(previous=lambda name: 3)
+        self.assertEqual((errors, held), ([], []))
         self.assertEqual(rows, [("Tiny", 3, "3 -> 3 (0%)")])
+        self.assertEqual(self.restored, [])
 
     def test_first_run_has_no_delta(self):
-        self.assertEqual(self.run_validate(), ([], [("Tiny", 3, "new")]))
+        self.assertEqual(self.run_validate(), ([], [], [("Tiny", 3, "new")]))
 
     def test_missing_or_empty_file(self):
         os.remove(os.path.join(self.d, "t.json"))
         self.write(v.STATE_FILE, "")
-        errors, _ = self.run_validate()
+        errors, _, _ = self.run_validate()
         self.assertEqual(sorted(errors), ["feed_state.json is missing or empty", "t.json is missing or empty"])
 
     def test_rsc_shape(self):
         self.write("t.rsc", v.RSC_HEADER + '\n/user add name=x\nadd list=new_blocklist address="1.2.3.4" comment="blocklist"\n')
         self.write("t_ga.rsc", ":global wrong\n")
-        errors, _ = self.run_validate()
+        errors, _, _ = self.run_validate()
         self.assertEqual(errors, ["t.rsc contains unexpected line(s)", "t_ga.rsc header wrong"])
 
     def test_bounds(self):
         self.write("t.txt", "1.2.3.4\n")
-        errors, _ = self.run_validate()
+        errors, _, _ = self.run_validate()
         self.assertEqual(errors, ["Tiny out of range (1, expected 2..5)"])
 
-    def test_delta(self):
-        errors, _ = self.run_validate(previous=lambda name: 2)  # 2 -> 3 is +50%
-        self.assertEqual(errors, ["t.txt delta 50% exceeds 30% threshold"])
+    def test_delta_without_restore_is_an_error(self):
+        errors, held, _ = self.run_validate(previous=lambda name: 2)  # 2 -> 3 is +50%
+        self.assertEqual((errors, held), (["t.txt delta 50% exceeds 30% threshold"], []))
+
+    def test_delta_holds_list_back(self):
+        errors, held, rows = self.run_validate(previous=lambda name: 2, restore=lambda d, files: True)
+        self.assertEqual(errors, [])
+        self.assertEqual(held, ["t.txt delta 50% exceeds 30% threshold; Tiny held back at its previous version"])
+        self.assertEqual(self.restored, [["t.txt", "t.rsc", "t_ga.rsc", "t.json"]])
+        self.assertEqual(rows, [("Tiny", 3, "2 -> 3 (50%), held back")])
 
 
 class TestGeneratorLists(unittest.TestCase):

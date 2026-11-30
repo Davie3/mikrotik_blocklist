@@ -39,6 +39,7 @@ jobs:
         run: sh scripts/ci_generate.sh
 
       - name: Validate Generated Lists
+        id: validate
         run: python3 scripts/validate_lists.py
 
       - name: Commit Generated Files
@@ -50,6 +51,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: main
 
-      - name: Fail on Stale Feeds
-        if: steps.generate.outputs.rc == '2'
-        run: echo "::error::Stale feeds were left out of the published lists; see the Generate Blocklists step" && exit 1
+      - name: Fail on Stale Feeds or Held-back Lists
+        if: steps.generate.outputs.rc == '2' || steps.validate.outputs.held
+        run: echo "::error::Stale feeds were left out, or a list was held back at its previous version; see the Generate and Validate steps" && exit 1

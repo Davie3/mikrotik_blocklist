@@ -518,18 +518,24 @@ def run(out_dir, state_path, now, feeds=FEEDS, feeds_dir=None, block=JSON_BLOCK)
 
     print("Building lists...")
     outputs = {}
+    held = []
     generated = int(now.timestamp())
     for base, tiers, ga_name in LISTS:
         entries = build_entries(r for f in feeds if f.tier in tiers for r in ranges.get(f.id, ()))
         if not entries:
             print(f"  ! {base}: no entries; aborting", file=sys.stderr)
             return 1
+        # A list whose .json can't be packed keeps all its previous files, so
+        # one oversized list (e.g. an IPsum L1 spike in XL) can't block the rest.
         try:
             js = pack_json(entries, generated, block)
             check_json(js, entries, block)
         except ValueError as exc:
-            print(f"  ! {base}.json: {exc}; aborting", file=sys.stderr)
-            return 1
+            msg = f"{base}.json: {exc}; keeping the previous {base} files"
+            print(f"  ! {msg}", file=sys.stderr)
+            annotate("error", "List held back", msg)
+            held.append(base)
+            continue
         outputs[base + ".txt"] = "".join(f"{a}\n" for a in entries).encode()
         outputs[base + ".rsc"] = (
             "/ip firewall address-list\n" + "".join(f'add list=new_blocklist address="{a}" comment="blocklist"\n' for a in entries)
@@ -545,6 +551,9 @@ def run(out_dir, state_path, now, feeds=FEEDS, feeds_dir=None, block=JSON_BLOCK)
 
     if stale:
         print(f"Done, but stale feeds were left out: {', '.join(stale)}")
+    if held:
+        print(f"Done, but these lists were held back: {', '.join(held)}")
+    if stale or held:
         return 2
     print("Done!")
     return 0

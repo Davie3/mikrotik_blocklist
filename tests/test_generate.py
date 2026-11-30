@@ -296,6 +296,17 @@ class TestRun(unittest.TestCase):
         self.assertEqual(state["delta"]["changed"], "2026-10-01T00:00:00Z", "stale feed keeps its date")
         self.assertEqual(state["alpha"]["changed"], g.iso(later))
 
+    def test_oversized_list_held_back_others_published(self):
+        self.assertEqual(self.run_gen(T0), 0)
+        old_xl = {n: self.read(n) for n in ("blocklist_xl.txt", "blocklist_xl.rsc", "blocklist_ga_xl.rsc", "blocklist_xl.json")}
+        # One /16 group too big for a 64-byte block, in the XL-only feed.
+        xl = "".join(f"60.0.0.{i}\n" for i in range(1, 30, 2))
+        self.write_feeds({**self.CONTENT, "alpha": self.CONTENT["alpha"] + "99.0.0.1\n", "xlarge": xl})
+        self.assertEqual(self.run_gen(T0 + datetime.timedelta(hours=3)), 2, "other lists written, held list reported")
+        self.assertEqual({n: self.read(n) for n in old_xl}, old_xl, "XL keeps all its previous files")
+        self.assertIn("99.0.0.1", self.read("blocklist.txt"))
+        self.assertIn("99.0.0.1", self.read("blocklist_l.txt"))
+
     def test_unchanged_within_limit_is_fresh(self):
         self.assertEqual(self.run_gen(T0), 0)
         self.assertEqual(self.run_gen(T0 + datetime.timedelta(days=g.STALE_DAYS)), 0)
