@@ -4,8 +4,8 @@
     "sha256": "22890ec845b656d61f80eec7af67ff1385cc1272b9cfddfa6b10926ebb3eb9f7"
   },
   "blocklist_de": {
-    "changed": "2026-12-06T05:13:54Z",
-    "sha256": "8d579185fd290791595b34efcf527782cb7911ab04380fd94cf9a7acf414c8fc"
+    "changed": "2026-12-06T05:28:42Z",
+    "sha256": "47b2fda281cafb7b4a15db7d3306ed7bdca9f455b0954c910c41ebcd87142467"
   },
   "c2intel": {
     "changed": "2026-12-05T15:05:12Z",
