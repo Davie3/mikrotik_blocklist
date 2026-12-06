@@ -4,7 +4,7 @@
 A second line of defence after generate.py's own checks. The list file
 names come from generate.LISTS, so a new list can't go unchecked; the
 format rules and size bounds are defined here, independently of the
-generator's code:
+generator's code (lists in generate.DISABLED_LISTS aren't checked):
 
   - every generated file exists and is non-empty
   - .rsc and blocklist_ga*.rsc files contain only the expected lines
@@ -72,7 +72,7 @@ def check_shape(path, header, line_re):
 def generator_lists(gen_lists=None, bounds=None):
     """(name, .txt, .rsc, global-array .rsc, .json, min, max, max delta %) for
     every list generate.py writes. Raises ValueError for a list without bounds."""
-    gen_lists = generate.LISTS if gen_lists is None else gen_lists
+    gen_lists = generate.enabled_lists() if gen_lists is None else gen_lists
     bounds = BOUNDS if bounds is None else bounds
     out = []
     for base, _tiers, ga in gen_lists:

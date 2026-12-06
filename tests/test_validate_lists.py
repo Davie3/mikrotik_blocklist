@@ -79,7 +79,7 @@ class TestValidate(unittest.TestCase):
 class TestGeneratorLists(unittest.TestCase):
     def test_every_generated_list_is_checked(self):
         lists = v.generator_lists()
-        self.assertEqual([row[1] for row in lists], [f"{base}.txt" for base, _, _ in v.generate.LISTS])
+        self.assertEqual([row[1] for row in lists], [f"{base}.txt" for base, _, _ in v.generate.enabled_lists()])
         self.assertEqual(lists[0], ("Standard", "blocklist.txt", "blocklist.rsc", "blocklist_ga.rsc", "blocklist.json", 8000, 60000, 30))
 
     def test_list_without_bounds_is_an_error(self):

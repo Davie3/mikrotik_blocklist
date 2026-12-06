@@ -16,10 +16,12 @@ This project provides pre-aggregated blocklists optimized for MikroTik routers. 
 | -------------------- | ------------------------------------------------------------------- | ------- | --------------------------------------------- |
 | Standard             | `blocklist.txt` / `blocklist_ga.rsc` / `blocklist.json`             | ~30k    | Core threat feeds                             |
 | Large                | `blocklist_l.txt` / `blocklist_ga_l.rsc` / `blocklist_l.json`       | ~40k    | Core + CINS Army + Turris Sentinel            |
-| Extra Large          | `blocklist_xl.txt` / `blocklist_ga_xl.rsc` / `blocklist_xl.json`    | ~110k   | All threat sources including IPsum L1         |
+| Extra Large          | _switched off, see below_                                           | —       | All threat sources including IPsum L1         |
 | Tor exits (separate) | `tor_blocklist.txt` / `blocklist_ga_tor.rsc` / `tor_blocklist.json` | ~650    | Tor exit nodes (policy list, not threat data) |
 
 Each list comes in four formats: `.txt` (one address or CIDR per line), `.rsc` (RouterOS import into `new_blocklist`), `blocklist_ga*.rsc` (fills the global array `$newips`, see [.rsc Lists](#rsc-lists)), and `.json`, a sequence of 32 KB blocks that the [update script](#routeros-implementation) reads with `/file read` and `:deserialize` — much faster than the `.rsc` import, and data only (nothing is executed). The `.json` format is byte-compatible with the [GitLab upstream](https://gitlab.com/multiduplikator-group/mikrotik_blocklist)'s, so its update script works with these files.
+
+The Extra Large list (`blocklist_xl.*`, `blocklist_ga_xl.rsc`) is switched off and its files were removed on 2026-12-05: in late November IPsum L1 started listing over 18,000 addresses in each of `34.76.0.0/16` and `34.77.0.0/16`, more than one `.json` block holds. Lists are switched on and off with `DISABLED_LISTS` in `generate.py`; remove `blocklist_xl` there and the next run builds and publishes it again.
 
 ## Sources
 
@@ -100,7 +102,7 @@ One script, `blocklist-update`, downloads `blocklist.json`, verifies it and upda
 - [`blocklist-update.rsc`](routeros/blocklist-update.rsc) is the update script's source.
 - [`selftest.rsc`](routeros/selftest.rsc) runs the installed script against a scratch address-list and checks the update and its failure cases.
 
-The default is the Standard list (~28k entries), the right size for small devices like the hEX (256 MB RAM, 16 MB flash). For Large or XL, change `url` and `file` in `blocklist-update.rsc`, and set `maxChange` high enough for the jump on the first run after switching.
+The default is the Standard list (~28k entries), the right size for small devices like the hEX (256 MB RAM, 16 MB flash). For Large, change `url` and `file` in `blocklist-update.rsc`, and set `maxChange` high enough for the jump on the first run after switching.
 
 ### Firewall Rules
 

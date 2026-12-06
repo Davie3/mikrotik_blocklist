@@ -3,8 +3,8 @@
 
 Downloads public threat feeds, extracts IPv4 addresses and CIDRs, drops
 reserved address space, merges overlapping and adjacent ranges into the
-minimal set of CIDR blocks, and writes four lists -- Standard, Large, XL and
-Tor -- each in four formats:
+minimal set of CIDR blocks, and writes the lists in LISTS -- Standard, Large,
+XL and Tor, minus any in DISABLED_LISTS -- each in four formats:
 
   <list>.txt          one address or CIDR per line
   <list>.rsc          RouterOS import into the address-list new_blocklist
@@ -122,6 +122,17 @@ LISTS = [
     ("blocklist_xl", ("s", "l", "xl"), "blocklist_ga_xl.rsc"),
     ("tor_blocklist", ("tor",), "blocklist_ga_tor.rsc"),
 ]
+
+# Lists that are switched off: not built, and feeds that only they use are
+# not downloaded. To switch one back on, remove it here; the next run builds
+# it again and CI commits its files.
+# XL: unused, and IPsum L1's 34.76.0.0/15 spike froze it from 2026-11-29.
+DISABLED_LISTS = {"blocklist_xl"}
+
+
+def enabled_lists(disabled=DISABLED_LISTS):
+    return [lst for lst in LISTS if lst[0] not in disabled]
+
 
 # Tiers that must yield ranges, or the run aborts rather than publishing
 # lists with whole tiers missing. (Large and XL include Standard.)
@@ -464,7 +475,11 @@ def write_atomic(path, data):
     os.replace(tmp, path)
 
 
-def run(out_dir, state_path, now, feeds=FEEDS, feeds_dir=None, block=JSON_BLOCK):
+def run(out_dir, state_path, now, feeds=FEEDS, feeds_dir=None, block=JSON_BLOCK, disabled=DISABLED_LISTS):
+    lists = enabled_lists(disabled)
+    used_tiers = {t for _, tiers, _ in lists for t in tiers}
+    feeds = [f for f in feeds if f.tier in used_tiers]
+
     print("Downloading blocklists...")
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(feeds)) as pool:
         raw = dict(zip((f.id for f in feeds), pool.map(lambda f: fetch(f, feeds_dir), feeds), strict=True))
@@ -520,7 +535,7 @@ def run(out_dir, state_path, now, feeds=FEEDS, feeds_dir=None, block=JSON_BLOCK)
     outputs = {}
     held = []
     generated = int(now.timestamp())
-    for base, tiers, ga_name in LISTS:
+    for base, tiers, ga_name in lists:
         entries = build_entries(r for f in feeds if f.tier in tiers for r in ranges.get(f.id, ()))
         if not entries:
             print(f"  ! {base}: no entries; aborting", file=sys.stderr)

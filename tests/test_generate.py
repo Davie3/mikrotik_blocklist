@@ -234,8 +234,8 @@ class TestRun(unittest.TestCase):
             with open(os.path.join(self.feeds_dir, fid), "w") as f:
                 f.write(text)
 
-    def run_gen(self, now=T0):
-        return g.run(self.out, self.state, now, feeds=self.FEEDS, feeds_dir=self.feeds_dir, block=64)
+    def run_gen(self, now=T0, disabled=()):
+        return g.run(self.out, self.state, now, feeds=self.FEEDS, feeds_dir=self.feeds_dir, block=64, disabled=disabled)
 
     def read(self, name):
         with open(os.path.join(self.out, name)) as f:
@@ -306,6 +306,19 @@ class TestRun(unittest.TestCase):
         self.assertEqual({n: self.read(n) for n in old_xl}, old_xl, "XL keeps all its previous files")
         self.assertIn("99.0.0.1", self.read("blocklist.txt"))
         self.assertIn("99.0.0.1", self.read("blocklist_l.txt"))
+
+    def test_disabled_list_not_built_and_its_feed_skipped(self):
+        # The XL-only feed is missing: fetching it would count as a failed feed.
+        self.write_feeds({k: v for k, v in self.CONTENT.items() if k != "xlarge"})
+        with open(self.state, "w") as f:
+            json.dump({"xlarge": {"sha256": "x", "changed": "2020-01-01T00:00:00Z"}}, f)
+        self.assertEqual(self.run_gen(disabled={"blocklist_xl"}), 0)
+        self.assertFalse([n for n in os.listdir(self.out) if "xl" in n], "no XL files written")
+        self.assertIn("50.0.0.1", self.read("blocklist_l.txt"))
+        self.assertNotIn("xlarge", json.loads(self.read("feed_state.json")), "skipped feed pruned from state")
+
+    def test_disabled_lists_are_known(self):
+        self.assertTrue(set(g.DISABLED_LISTS) <= {base for base, _, _ in g.LISTS}, "DISABLED_LISTS names unknown list")
 
     def test_unchanged_within_limit_is_fresh(self):
         self.assertEqual(self.run_gen(T0), 0)
