@@ -4,40 +4,40 @@
     "sha256": "13369c87a19996b2010736e83199d0813c190a0ab5e3ce0dac39b82ee24fe53b"
   },
   "blocklist_de": {
-    "changed": "2026-12-16T08:20:11Z",
-    "sha256": "2291b7c6250b749863714b0f029ea512f49dc094d1eae4bb84225fe3d7b44e85"
+    "changed": "2026-12-16T19:16:34Z",
+    "sha256": "649d84b964f70728a1590f2af78e1b3c450024fd9217e9b02c180944982989e3"
   },
   "c2intel": {
-    "changed": "2026-12-16T08:20:11Z",
-    "sha256": "89e9df8cce0072d91c4fe7498fcbd9744f0ac9fd83f9f800a3f7094788cb56c4"
+    "changed": "2026-12-16T19:16:34Z",
+    "sha256": "01a89fa82bb9c39c18201f586b5d31d2729d6f11260b20ed707dd4a7bc88c51b"
   },
   "cinsarmy": {
-    "changed": "2026-12-16T08:20:11Z",
-    "sha256": "509c76c36f21762e0f600e3f658435cf4b6968704f462b6695e0dfb51f57756f"
+    "changed": "2026-12-16T19:16:34Z",
+    "sha256": "e4ff323bcf7363ebd6ada864d2cc48d7592912ec446c9a9df48c8ef7274b4524"
   },
   "dshield": {
-    "changed": "2026-12-16T08:20:11Z",
-    "sha256": "a3e1e855e18930caa48a6a07b06d304f24d9166f000bcf470e624b0892c1b6a6"
+    "changed": "2026-12-16T19:16:34Z",
+    "sha256": "8eeb3fd6df6e343853be5871d8e303834135d4108bd4ac97bb9da1d2dfcba130"
   },
   "et_compromised": {
     "changed": "2026-12-16T08:20:11Z",
     "sha256": "d3a1921b7e146e314c79a1bc59c58a20c74fb797fef9f9fc83d523686f957cd4"
   },
   "firehol_l1": {
-    "changed": "2026-12-16T08:20:11Z",
-    "sha256": "f2eb2e1c35a9c7b6378aff51f134a4ed07a5b27c7f178b9d7d1b7d41375993ab"
+    "changed": "2026-12-16T19:16:34Z",
+    "sha256": "04512bec999e8c840947b1cf619e558191e6d38eae5fe34504503b58d46a400f"
   },
   "ipsum_l3": {
     "changed": "2026-12-16T08:20:11Z",
     "sha256": "80e98fa53c2ab95e77cd5266849bc8b0c2a13d61802d5bed35d28d37d0089621"
   },
   "spamhaus_drop": {
-    "changed": "2026-12-16T08:20:11Z",
-    "sha256": "b7bc0722b834e83f41e73a49d254df896e049aa2646d97d80828a5e03ab6d523"
+    "changed": "2026-12-16T19:16:34Z",
+    "sha256": "13829d68881bcef46b964326f6ae3754f77fc2d25b4ffcb89c6d0565291a0bd7"
   },
   "tor_exits": {
-    "changed": "2026-12-16T08:20:11Z",
-    "sha256": "6c8051cb7be91cca21e2cb0e163157ce159ee2d087201edd6446684d61b83fa3"
+    "changed": "2026-12-16T19:16:34Z",
+    "sha256": "64b8c0a308cccf40491152d70f895d62fc94bd54c9a1baa3430277b6f1ba554a"
   },
   "turris": {
     "changed": "2026-12-16T08:20:11Z",
