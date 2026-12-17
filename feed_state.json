@@ -4,20 +4,20 @@
     "sha256": "74178aeba8c0d0d91c2f0e9c3de6f079f6dec0dfc490508752b31f01b599ef40"
   },
   "blocklist_de": {
-    "changed": "2026-12-17T17:34:42Z",
-    "sha256": "bee8f080dc869b5b2b951d8ea50c5a449d54bc5100204dca7beaa5b4161e2707"
+    "changed": "2026-12-17T21:44:26Z",
+    "sha256": "d4c7d4c418bf6053777dfea9e5969d5a154884b3d1b383817da5fdbd34138a53"
   },
   "c2intel": {
     "changed": "2026-12-17T17:34:42Z",
     "sha256": "1cf73771d84402ee57fe363f1fb8e0004b970db28eafdbde24bb61cb0d113cb0"
   },
   "cinsarmy": {
-    "changed": "2026-12-17T17:34:42Z",
-    "sha256": "d7579de1c9bf4e52f1068967f60daf65060f01b1bee4a01c735392f903e858de"
+    "changed": "2026-12-17T21:44:26Z",
+    "sha256": "355f492aba3912a5a9836caaca3613e7a27518f5546d76650199be40012c9bcd"
   },
   "dshield": {
-    "changed": "2026-12-17T09:12:07Z",
-    "sha256": "82df392b2ab202c537af3b59b15230af5218eb3432367077cfce900de47cc1ed"
+    "changed": "2026-12-17T21:44:26Z",
+    "sha256": "a92922128f341287e5821c38c7a32895ad9a9368ad98cc49a8b3b98ad238b95d"
   },
   "et_compromised": {
     "changed": "2026-12-17T01:42:24Z",
@@ -32,12 +32,12 @@
     "sha256": "7e56e72d88bdc12a17f72c2c83d0c7beb8c9778e45165df2ee5dfee2855991f6"
   },
   "spamhaus_drop": {
-    "changed": "2026-12-17T17:34:42Z",
-    "sha256": "da371999554abd623676b319928536bf40716645ffc13173295ed89dc7fe51a5"
+    "changed": "2026-12-17T21:44:26Z",
+    "sha256": "a39b57e32f57d42896f263689f0aa173e31b465cc67cad69676baf5aae44849b"
   },
   "tor_exits": {
-    "changed": "2026-12-17T17:34:42Z",
-    "sha256": "4e6d7e4a809ccd29a90cdba804c03a1d0e9f23028d52c26174a64fd1f2530f5e"
+    "changed": "2026-12-17T21:44:26Z",
+    "sha256": "59b1d03cdc5f7f70e8e0a823c90665538b1f2f98c9587f55ba944111eb272761"
   },
   "turris": {
     "changed": "2026-12-17T01:42:24Z",
