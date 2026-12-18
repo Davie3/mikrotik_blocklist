@@ -4,16 +4,16 @@
     "sha256": "68897b6a07a5fa36433e9a9352d73716585475ab3d02ae2711f2c7220bd654d6"
   },
   "blocklist_de": {
-    "changed": "2026-12-18T11:55:27Z",
-    "sha256": "e54d6dbe8e8c202c2015a5714da69344dd2796d308f88d57c1c6d625355f5cf1"
+    "changed": "2026-12-18T17:17:48Z",
+    "sha256": "bdc938a30996b9a294d2d7a1916cec1ccf7adc0f5c550ea07851af1a62b7a81b"
   },
   "c2intel": {
-    "changed": "2026-12-18T11:55:27Z",
-    "sha256": "097156947307e1ceb2bf104ad95b52c5a41f4cfd765898b5dbba5b41f31980e3"
+    "changed": "2026-12-18T17:17:48Z",
+    "sha256": "71802780e5afe5f59a9c66803bf5c1b11383ab9d88c2feb53773fb2863261f2e"
   },
   "cinsarmy": {
-    "changed": "2026-12-18T11:55:27Z",
-    "sha256": "a1dfdccc7ac8a55dc988cdaa1762fad575e76d5d1850021512651761d8c55e45"
+    "changed": "2026-12-18T17:17:48Z",
+    "sha256": "bb0485daa5aff9def7498c79a6587dfdfecf881a1bbace30dafc02637574c5f0"
   },
   "dshield": {
     "changed": "2026-12-18T03:42:35Z",
