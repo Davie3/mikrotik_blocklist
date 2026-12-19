@@ -685,6 +685,7 @@
 :set newips ($newips,"198.144.178.155")
 :set newips ($newips,"198.167.206.135")
 :set newips ($newips,"198.167.206.205")
+:set newips ($newips,"198.167.206.208")
 :set newips ($newips,"199.19.77.18")
 :set newips ($newips,"200.122.181.2")
 :set newips ($newips,"203.55.81.1")
