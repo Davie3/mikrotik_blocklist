@@ -21,7 +21,6 @@
 :set newips ($newips,"5.255.105.87")
 :set newips ($newips,"5.255.108.145")
 :set newips ($newips,"5.255.110.120")
-:set newips ($newips,"5.255.111.52")
 :set newips ($newips,"5.255.115.58")
 :set newips ($newips,"5.255.115.66")
 :set newips ($newips,"5.255.117.56")
