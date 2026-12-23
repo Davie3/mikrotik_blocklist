@@ -1,6 +1,7 @@
 /ip firewall address-list
 add list=new_blocklist address="2.29.201.23" comment="blocklist"
 add list=new_blocklist address="2.56.10.36" comment="blocklist"
+add list=new_blocklist address="2.56.119.122" comment="blocklist"
 add list=new_blocklist address="5.2.67.226" comment="blocklist"
 add list=new_blocklist address="5.2.69.82/31" comment="blocklist"
 add list=new_blocklist address="5.2.69.84/31" comment="blocklist"
