@@ -4,16 +4,16 @@
     "sha256": "82c77b8ced526a466d08c9783dc2559ceb19c2c947e1fac483e3372a8682b20a"
   },
   "blocklist_de": {
-    "changed": "2026-12-27T12:33:46Z",
-    "sha256": "8e47cb83cc7d05b0bb5180f005305c32837400b100b5f51eb74f85eaf6ae4622"
+    "changed": "2026-12-27T19:23:41Z",
+    "sha256": "a447040fbaa563585c9f687b6525738f8ed1fc04fd02b01f8ce93e328b66293a"
   },
   "c2intel": {
-    "changed": "2026-12-27T12:33:46Z",
-    "sha256": "b4ce40de469e3f81c46fe09091e8bfa8df5186b706ce7117af65444b036287c7"
+    "changed": "2026-12-27T19:23:41Z",
+    "sha256": "6e9c35ddb27a2019adebde25acf98b8d5de8a4acef3aecda0b65b3cb066a896a"
   },
   "cinsarmy": {
-    "changed": "2026-12-27T12:33:46Z",
-    "sha256": "e44790985d120e1b03484feeac8e9a2688f61037dffb1d7f2abd1ff14a431064"
+    "changed": "2026-12-27T19:23:41Z",
+    "sha256": "0bc97058120bf53b7a798ff0a909672bc5916afb96aaa6890a0d656a5c941514"
   },
   "dshield": {
     "changed": "2026-12-27T12:33:46Z",
@@ -24,20 +24,20 @@
     "sha256": "5791aac9cba4e696d4979e08b4f35f6ab475a3909f3b8205f73048b8897b6b09"
   },
   "firehol_l1": {
-    "changed": "2026-12-27T12:33:46Z",
-    "sha256": "1c359eaeadc3ccf10bc204c9f9ac797364ed864f79e5c8937627cc0d75457149"
+    "changed": "2026-12-27T19:23:41Z",
+    "sha256": "e6e836f1f000d931111d8fff2550bd191f7039fe4e9bbcf132c7db4c5713edf6"
   },
   "ipsum_l3": {
     "changed": "2026-12-27T03:57:52Z",
     "sha256": "f39c675a8d6ef189a63e4e2042fa027ffaa2139cf7253c077951dafe10af6ad2"
   },
   "spamhaus_drop": {
-    "changed": "2026-12-22T18:40:01Z",
-    "sha256": "b2b55d04f97e7d179dbceedb5f5f55d39fbcfee2002ab31ead0f9c27180e6c99"
+    "changed": "2026-12-27T19:23:41Z",
+    "sha256": "73ee7bf48b2348a27a29b3bfcc6c00b1ffa002b42dd10d206c58dfe2455cf2d2"
   },
   "tor_exits": {
-    "changed": "2026-12-27T12:33:46Z",
-    "sha256": "2768f39476c1ccc5cc47349e5bcaca3eb5da6e87324ff4fa896b41b676837d83"
+    "changed": "2026-12-27T19:23:41Z",
+    "sha256": "f6d5e57efe1a15d8ef8f59da6c7448cf77c2ecebe9d852f93b5fccb1b8cf7135"
   },
   "turris": {
     "changed": "2026-12-27T03:57:52Z",
