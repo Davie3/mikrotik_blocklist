@@ -1,19 +1,19 @@
 {
   "binarydefense": {
-    "changed": "2026-12-27T03:57:52Z",
-    "sha256": "82c77b8ced526a466d08c9783dc2559ceb19c2c947e1fac483e3372a8682b20a"
+    "changed": "2026-12-28T00:31:55Z",
+    "sha256": "440679c43d9e880939ce3a2b66ca193a357eda00feb401b9d934b07ab328dbef"
   },
   "blocklist_de": {
-    "changed": "2026-12-27T19:23:41Z",
-    "sha256": "a447040fbaa563585c9f687b6525738f8ed1fc04fd02b01f8ce93e328b66293a"
+    "changed": "2026-12-28T00:31:55Z",
+    "sha256": "687a61378dc027b3cd168f429d32d03b65fd077e0a517d4fd7f57dfc9f6a26ea"
   },
   "c2intel": {
     "changed": "2026-12-27T19:23:41Z",
     "sha256": "6e9c35ddb27a2019adebde25acf98b8d5de8a4acef3aecda0b65b3cb066a896a"
   },
   "cinsarmy": {
-    "changed": "2026-12-27T19:23:41Z",
-    "sha256": "0bc97058120bf53b7a798ff0a909672bc5916afb96aaa6890a0d656a5c941514"
+    "changed": "2026-12-28T00:31:55Z",
+    "sha256": "87e461284ba169f817b5df9b1cbb86a578a0f9e38acb539531d03b83d2ceb8f7"
   },
   "dshield": {
     "changed": "2026-12-27T12:33:46Z",
@@ -24,8 +24,8 @@
     "sha256": "5791aac9cba4e696d4979e08b4f35f6ab475a3909f3b8205f73048b8897b6b09"
   },
   "firehol_l1": {
-    "changed": "2026-12-27T19:23:41Z",
-    "sha256": "e6e836f1f000d931111d8fff2550bd191f7039fe4e9bbcf132c7db4c5713edf6"
+    "changed": "2026-12-28T00:31:55Z",
+    "sha256": "cf99dea9aa5653ab51d65f23e5ecb1fa21e9627c326fe0763e8e2e88fbaadeda"
   },
   "ipsum_l3": {
     "changed": "2026-12-27T03:57:52Z",
@@ -36,11 +36,11 @@
     "sha256": "73ee7bf48b2348a27a29b3bfcc6c00b1ffa002b42dd10d206c58dfe2455cf2d2"
   },
   "tor_exits": {
-    "changed": "2026-12-27T19:23:41Z",
-    "sha256": "f6d5e57efe1a15d8ef8f59da6c7448cf77c2ecebe9d852f93b5fccb1b8cf7135"
+    "changed": "2026-12-28T00:31:55Z",
+    "sha256": "7c0b27c95661da5282fdc56f2c082d848ef671b373bf2f56100089d5c48c93f3"
   },
   "turris": {
-    "changed": "2026-12-27T03:57:52Z",
-    "sha256": "41b040a08a17520f57a67d79b5a7dc2ccf97852917b2c20ca6332c4da6be2b6b"
+    "changed": "2026-12-28T00:31:55Z",
+    "sha256": "a8919bbb8e1c02eaef33f8c057bb78528e7228092d45ffe3e2fcf342cdddf879"
   }
 }
